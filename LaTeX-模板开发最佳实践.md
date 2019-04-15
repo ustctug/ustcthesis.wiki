@@ -22,7 +22,7 @@
 
 1. 在切换字体之前，推荐使用 `\normalfont` 把字体恢复到 `\rmfamily`。类似的命令还有 `\normalsize`
 
-1. 不要用 `\songti`、`\heiti` 等只作用于 CJK 文字的命令，应该使用 `\rmfamily`, `\bfseries` 等命令，使西文与中文字体保持风格一致。
+1. 谨慎使用 `\songti`、`\heiti` 等只作用于 CJK 文字的命令，它们不会修改西文字体。推荐使用 `\rmfamily`, `\sffamily` 等命令，使西文与中文字体的风格保持一致。
 
 1. 在了解它们的初始定义之前，不要直接修改 `\large`, `\small` 等命令的定义
 
