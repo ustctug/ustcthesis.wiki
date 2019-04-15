@@ -8,6 +8,8 @@
 
 1. 了解空格的各种产生方式，注释源码中的多余空格
 
+1. 不滥用 `\nobreakspace`，即 `~`
+
 1. 区分带参数与不带参数的命令，区分改变状态与制造输出的命令。
     - 反例：
     - 在不带参数的命令后，使用（额外的、不起任何作用的）大括号，例如 `\songti{}`（[出处](https://github.com/wangxianyu7/sdu_wh_latex/blob/1088c3c514ed263cbca65c207a50f6981ce845b4/sduthesis-cover.def#L40-L41)）
