@@ -8,7 +8,14 @@
 
 1. 了解空格的各种产生方式，注释源码中的多余空格
 
-1. 在零参数命令后面，无需使用（额外的）大括号，例如 `\songti{}`
+1. 区分带参数与不带参数的命令，区分改变状态与制造输出的命令。
+    - 反例：
+    - 在不带参数的命令后，使用（额外的、不起任何作用的）大括号，例如 `\songti{}`（[出处](https://github.com/wangxianyu7/sdu_wh_latex/blob/1088c3c514ed263cbca65c207a50f6981ce845b4/sduthesis-cover.def#L40-L41)）
+    - 把不带参数的命令，当成带参数的命令来使用，例如 `\small{text in small size}`（[出处](https://github.com/CTeX-org/ctex-kit/issues/422)）
+
+1. 改变状态的命令，其作用范围为插入位置到当前分组结束之前。要防止作用域「溢出」
+    - 反例：
+    - `cctart.cls` 中，在 `\figurename` 里不加分组地使用 `\bf`，见[一处源码](https://github.com/thomastan/lytex/blob/d2c84bbd388ea3393aaf67ae5f9f5f9a396d0b4b/source/sometex/basic-cct/texmf-local/tex/latex/cct/cctart.cls#L21-L22)和[讨论文章](https://zhuanlan.zhihu.com/p/47441676)
 
 1. 不要在模板内重复加载同一个宏包。不要在模板和示例文档中分别加载同一个宏包。
 
