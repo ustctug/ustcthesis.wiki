@@ -1,6 +1,6 @@
 # 一般
 
-1. 尽量使用 latex2e 风格的命令，如 counter 相关的、length 相关的，h/vspace 相关的。若非必要，不使用 tex 风格的命令和赋值方式。若非必要，不要混用两种风格的命令，如一会儿 `\hspace` 一会儿 `\hskip`
+1. 尽量使用 latex2e 风格的命令，如 counter 相关的、length 相关的，h/vspace 相关的。若非必要，不使用 tex 风格的命令和赋值方式。若非必要，不混用两种风格的命令，如一会儿 `\hspace` 一会儿 `\hskip`
 
 1. 不接受参数的命令后面，无需使用额外的大括号，例如 `\songti{}`
 
