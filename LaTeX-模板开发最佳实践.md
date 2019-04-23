@@ -1,8 +1,8 @@
-# 功能边界
+## 功能边界
 
 模板的主要目的，是为常见文档组件提供一套定制的样式。不要期待模板面面俱到，不常见的文档组件（例如伪代码排版）应由用户通过调用宏包自行实现。可参考 `IEEEtran` 的做法。
 
-# 一般
+## 一般
 
 1. 尽量使用 latex2e 风格的命令，如 counter 相关的、length 相关的、h/vspace 相关的。若非必要，不使用 tex 风格的命令和赋值方式。若非必要，不混用两种风格的命令，如一会儿 `\hspace` 一会儿 `\hskip`
 
@@ -15,9 +15,11 @@
     - 在不带参数的命令后，使用（额外的、不起任何作用的）大括号，例如 `\songti{}`（[出处](https://github.com/wangxianyu7/sdu_wh_latex/blob/1088c3c514ed263cbca65c207a50f6981ce845b4/sduthesis-cover.def#L40-L41)）
     - 把不带参数的命令，当成带参数的命令来使用，例如 `\small{text in small size}`（[出处](https://github.com/CTeX-org/ctex-kit/issues/422)）
 
-1. 改变状态的命令，其作用范围为插入位置到当前分组结束之前。要防止作用域「溢出」
-    - 反例：
-    - `cctart.cls` 中，在 `\figurename` 里不加分组地使用 `\bf`，见[一处源码](https://github.com/thomastan/lytex/blob/d2c84bbd388ea3393aaf67ae5f9f5f9a396d0b4b/source/sometex/basic-cct/texmf-local/tex/latex/cct/cctart.cls#L21-L22)和[讨论文章](https://zhuanlan.zhihu.com/p/47441676)
+1. 了解作用域、分组（grouping）和 `\global`
+    - 建议使用 `\begingroup ... 多行内容 ... \endgroup` 制造长分组，使用 `{...}` 制造短分组。
+    - 知道 latex 环境自带分组，避免在使用时额外添加分组
+    - 防止命令作用域「溢出」，反例：
+    - `cctart.cls` 中在 `\figurename` 里直接使用 `\bf`，见[一处源码](https://github.com/thomastan/lytex/blob/d2c84bbd388ea3393aaf67ae5f9f5f9a396d0b4b/source/sometex/basic-cct/texmf-local/tex/latex/cct/cctart.cls#L21-L22)和[讨论文章](https://zhuanlan.zhihu.com/p/47441676)
 
 1. 不要在模板内重复加载同一个宏包。不要在模板和示例文档中分别加载同一个宏包。
 
@@ -25,9 +27,11 @@
     1. 尽可能避免手动重定义基础命令，例如 `\chapter`、`\section`。
     1. 如果觉得需要定义新命令来「抽象」基础命令，例如 `\newcommand\myChapter[1]{\chapter{附录：#1}}`，保持谨慎，寻求帮助。通常都有更好的实现方式。
 
-1. 如果有大段复制粘贴的代码，建议在这段代码附近附上来源，方便后续维护。
+## 源码风格
 
-# 字体
+1. 如果有大段复制粘贴的代码，建议以注释形式说明来源，方便后续维护。
+
+## 字体
 
 1. 除非必要，不使用 LaTeX 2.09 风格的字体切换命令，例如 `\rm`, `\bf` 等
 
@@ -43,7 +47,7 @@
 
 1. 控制示例文档中字体和字号切换命令的使用频次。它们应该隐藏在模板内部，不应该被模板用户（频繁）直接使用。
 
-# 用户文档
+## 用户文档
 
 模板应提供用户文档。用户文档的形式自由，推荐包含以下内容
 
