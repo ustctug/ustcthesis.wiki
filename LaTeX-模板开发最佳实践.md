@@ -2,6 +2,20 @@
 
 模板的主要目的，是为常见文档组件提供一套定制的样式。不要期待模板面面俱到，不常见的文档组件（例如伪代码排版）应由用户通过调用宏包自行实现。可参考 `IEEEtran` 的做法。
 
+## 宏包
+
+1. 尽量通过宏包调用来实现样式定制。
+    1. 尽量避免手动重定义基础命令，例如 `\chapter`、`\l@section`。
+    1. 尽量避免定义新命令以「抽象」基础命令，例如 `\newcommand\myChapter[1]{\chapter{附录：#1}}`。新命令会增加用户的使用门槛；到社区寻求帮助，「抽象」基础命令的需求通常都有更好的实现方式。
+
+1. 了解所用宏包的依赖项，了解特定宏包组合的加载顺序要求。
+
+1. 不在模板内、在模板和示例文档中分别加载同一个宏包。
+
+1. 控制宏包使用数量。
+    1. 仅少数用户需要的、宏包加载后配置简单的功能，可考虑不依赖相关宏包。需要时用户自行加载即可。例如排版算法/伪代码、浮动体双语标题、页面水印等功能。
+    1. 功能重合度较高的宏包，若非必要，不同时使用。例如控制章节标题样式的宏包 `ctexheading` 和 `titletoc`，提供 if-else 功能的宏包 `ifthen` 和 `etoolbox` 等。
+
 ## 一般
 
 1. 尽量使用 latex2e 风格的命令，如 counter 相关的、length 相关的、h/vspace 相关的。若非必要，不使用 tex 风格的命令和赋值方式。若非必要，不混用两种风格的命令，如一会儿 `\hspace` 一会儿 `\hskip`
@@ -21,15 +35,11 @@
     - 防止命令作用域「溢出」，反例：
     - `cctart.cls` 中在 `\figurename` 里直接使用 `\bf`，见[一处源码](https://github.com/thomastan/lytex/blob/d2c84bbd388ea3393aaf67ae5f9f5f9a396d0b4b/source/sometex/basic-cct/texmf-local/tex/latex/cct/cctart.cls#L21-L22)和[讨论文章](https://zhuanlan.zhihu.com/p/47441676)
 
-1. 不要在模板内重复加载同一个宏包。不要在模板和示例文档中分别加载同一个宏包。
-
-1. 调整样式尽量通过宏包功能来实现。
-    1. 尽可能避免手动重定义基础命令，例如 `\chapter`、`\section`。
-    1. 如果觉得需要定义新命令来「抽象」基础命令，例如 `\newcommand\myChapter[1]{\chapter{附录：#1}}`，保持谨慎，寻求帮助。通常都有更好的实现方式。
 
 ## 源码风格
 
 1. 如果有大段复制粘贴的代码，建议以注释形式说明来源，方便后续维护。
+1. 使用缩进。保持缩进风格统一，不将空格和 Tab 混用。建议每层缩进使用 2 个或 4 个空格，其中 2 个空格是 latex3 推荐使用的（ `texdoc l3styleguide`）
 
 ## 字体
 
@@ -68,3 +78,16 @@
 
 1. 如果使用了操作系统不预装的字体，建议单独说明。如果该字体是免费可获取的，建议列出获取方式，并提示授权使用范围。
     - [Windows 10 预装字体](https://docs.microsoft.com/en-us/typography/fonts/windows_10_font_list)，[macOS 各版本预装字体](https://github.com/CTeX-org/ctex-kit/wiki/macOS%7COS-X%7CMac-OS-X-%E5%90%84%E7%89%88%E6%9C%AC%E9%A2%84%E8%A3%85%E5%AD%97%E4%BD%93%E5%88%97%E8%A1%A8)
+
+## 模板的发布和维护
+
+包含完整的模板源码和用户文档的文件或文件包，即是一份模板的发布。如果模板需要长期维护（功能和文档的增删改），模板应该使用版本号、更新日志来记录变化，同时考虑使用版本管理软件，例如 Git。
+
+用 Git 管理 LaTeX 项目时，以下问题值得关注
+ - 管理哪些文件
+    - LaTeX 辅助文件，不管理。推荐这个适用于 LaTeX 项目的 [`.gitignore` 模板](https://github.com/github/gitignore/blob/master/TeX.gitignore)
+    - 二进制文件，可以管理，控制更新频次（以控制模板项目的大小）
+        - 图片文件，尽可能使用 `mwe` 宏包提供的示例图片
+        - PDF 文件，例如用户文档或示例文档，只在发布新版时更新。如果在 GitHub 托管，可以考虑只管理生成 PDF 的源码，通过 Release 功能提供编译得到的文档。
+ - 每次提交，commit message 要言之有物。<BR/>
+   反例：[wangxianyu7/sdu_wh_latex/commits](https://github.com/wangxianyu7/sdu_wh_latex/commits/master), [mohuangrui/ucasthesis/commits](https://github.com/mohuangrui/ucasthesis/commits/master)
