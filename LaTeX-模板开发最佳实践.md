@@ -22,17 +22,6 @@
     1. 仅少数用户需要的、宏包加载后配置简单的功能，可考虑不依赖相关宏包。需要时用户自行加载即可。例如排版算法/伪代码、浮动体双语标题、页面水印等功能。如果要在用户调用某宏包后自动进行配置，可以使用 `filehook` 或 `ctexhook`。
     1. 功能重合度较高的宏包，若非必要，不同时使用。例如控制章节标题样式的宏包 `ctexheading` 和 `titlesec`，提供 if-else 功能的宏包 `ifthen` 和 `etoolbox` 等。
 
-1. [进阶] 了解错误信息（error/warning/info）的写法，参考 `texdoc source2e`, sec. 15（latex2e 风格）和 `texdoc interface3`, part XVII（latex3 风格）。
-
-1. 文档类依赖项的最低版本控制
-    1. 一个文档类可以依赖一个（基础）文档类和多个宏包。为了避免老发行版用户在使用模板时遇到兼容性问题，可以指定依赖项的最低版本。
-    1. 加载依赖项时，可通过可选参数指定最低版本（此处的版本，是以 `YYYY/MM/DD` 格式表示的发布日期）
-    ```latex
-    \LoadClass[<opions>]{<class>}[YYYY/MM/DD]
-    \RequirePackage[<opions>]{<class>}[YYYY/MM/DD]
-    ```
-    1. 如果用户本地的依赖项日期早于最低版本，会产生 warning。如果觉得 warning 的优先级不够，可以使用 `texdoc source2e`, sec. 68.3 介绍的命令 `\@ifpackagelater` 和 `\@ifclasslater` 来产生 error。
-
 
 ## 一般
 
@@ -59,6 +48,24 @@
     - 防止命令作用域「溢出」，反例：
     - `cctart.cls` 中在 `\figurename` 里直接使用 `\bf`，见[一处源码](https://github.com/thomastan/lytex/blob/d2c84bbd388ea3393aaf67ae5f9f5f9a396d0b4b/source/sometex/basic-cct/texmf-local/tex/latex/cct/cctart.cls#L21-L22)和[讨论文章](https://zhuanlan.zhihu.com/p/47441676)
 
+1. [进阶] 了解错误信息（error/warning/info）的写法，参考 `texdoc source2e`, sec. 15（latex2e 风格）和 `texdoc interface3`, part XVII（latex3 风格）。
+
+1. [进阶] 代码层面的兼容性检测（另见下文条目，文档层面的兼容性描述）
+    1. 操作系统的检测，参考 `texdoc ctex`, sec. 14.3.6
+    1. 引擎的检测，见 `ifxetex` 及相关宏包（latex2e 风格），或 `texdoc interface3`, sec. XIII.3
+    1. 引擎版本的检测，见各引擎的文档，例如 `texdoc xetex-reference`, sec. 9
+    1. 格式版本的检测，参考这个 [TeX.SX 回答](https://tex.stackexchange.com/a/26229/79060)
+    1. 基础文档类和宏包版本的检测，见下一条
+    1. 操作系统和引擎的识别和检测，可用于为不同组合设定不同配置。格式、文档类和宏包版本的检测，常用于指定最老兼容版本。
+
+1. [进阶] 文档类依赖项的最低版本控制
+    1. 一个文档类可以依赖一个（基础）文档类和多个宏包。
+    1. 加载依赖项时，可通过可选参数指定最低版本（此处的版本，是以 `YYYY/MM/DD` 格式表示的发布日期）
+    ```latex
+    \LoadClass[<opions>]{<class>}[YYYY/MM/DD]
+    \RequirePackage[<opions>]{<class>}[YYYY/MM/DD]
+    ```
+    1. 如果用户本地的版本早于最低版本，编译时会产生 warning。如果觉得 warning 的优先级不够，可以使用 `texdoc source2e`, sec. 68.3 介绍的命令 `\@ifpackagelater` 和 `\@ifclasslater`，配合手写错误信息，来产生 error。
 
 ## 源码风格
 
@@ -88,10 +95,12 @@
 1. 问题的反馈方式，包括但不限于维护者的联系方式、模板的在线托管地址等。<BR/>
    建议推荐几个问答社区，方便用户寻求解答。
 
-1. 模板适用的操作系统和编译方式。<BR/>
-    1. 如果编译时需要使用选项 `-shell-escape`，应特别说明
+1. 文档层面的兼容性描述（另见前文条目，代码层面的兼容性检测）
+    1. 适用的操作系统。LaTeX 的跨平台性较好，操作系统主要带来的问题是预装中文字体不同。
+    1. 适用的（TeX Live 及其衍生的）发行版版本。例如增加描述「经作者使用和用户反馈，可在 TeX Live 2018 及更新版本上运行。更早的版本没有测试。」。MikTeX 发行版可跨年度升级，没有此项问题。
+    1. 适用的编译方式，包括引擎和编译选项（例如 `-shell-escape`）
+    1. 因不同编辑器的支持情况不同，不建议仅通过写在 `tex` 文件开头的 magic comment 指定编译方式和选项。建议在用户文档中明确说明。
     1. 如果提供了操作系统相关的辅助编译工具，如 `Makefile`，应特别说明
-    1. 对写在 `tex` 文件开头的 magic comment，不同编辑器的支持情况不同，不建议仅通过 magic comment 指定编译方式和选项。建议在用户文档中明确说明。
 
 1. 模板定义的新命令的用法，模板修改过的既有命令的新用法或新效果
 
