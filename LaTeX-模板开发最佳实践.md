@@ -53,7 +53,7 @@
 1. [进阶] 了解错误信息（error/warning/info）的写法，参考 `texdoc source2e`, sec. 15（latex2e 风格）和 `texdoc interface3`, part XVII（latex3 风格）。
 
 1. [进阶] 代码层面的兼容性检测（另见下文条目，文档层面的兼容性描述）
-    1. 操作系统的检测，参考 `texdoc ctex`, sec. 14.3.6
+    1. 操作系统的检测，`texdoc interface3` , sec. XIV.5 提供了对 `unix`, `windows` 和 `unknown` 的判断；`texdoc ctex`, sec. 14.3.6 提供了对 `macOS` 的判断。
     1. 引擎的检测，见 `ifxetex` 及相关宏包（latex2e 风格），或 `texdoc interface3`, sec. XIII.3
     1. 引擎版本的检测，见各引擎的文档，例如 `texdoc xetex-reference`, sec. 9
     1. 格式版本的检测，参考这个 [TeX.SX 回答](https://tex.stackexchange.com/a/26229/79060)
