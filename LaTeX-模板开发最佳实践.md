@@ -1,21 +1,10 @@
 ## 原则
 
-1. 模板通常设计为 LaTeX2e 文档类（`cls` 文件），用户通过 `\documentclass[<options>]{<class>}` 加载模板。文档类的基本构成，可以参考 `texdoc clsguide` 和 `texdoc source2e`, sec. 66--68.
+1. 模板通常设计为 LaTeX2e 文档类（`.cls` 文件），用户通过 `\documentclass[<options>]{<class>}` 加载模板。文档类的基本构成，可以参考 `texdoc clsguide` 和 `texdoc source2e`, sec. 66--68.
 
-1. 内容与样式分离：文档中的标记应表达语义，控制具体样式的代码应集中定义在 `cls` 文件中。<BR/>Liam Huang 的[这篇文章](https://liam.page/2019/03/18/separation-of-content-and-presentation/)介绍了什么是内容与样式分离。
+1. 内容与样式分离：文档中的标记应表达语义，控制具体样式的代码应集中定义在 `.cls` 文件中。<BR/>Liam Huang 的[这篇文章](https://liam.page/2019/03/18/separation-of-content-and-presentation/)介绍了什么是内容与样式分离。
 
-1. 一致性。
-这里指模板用户命令的一致性。与模板内部实现有关的一致性，可见下方内容。命令的一致性，可以粗略分为语法和语义（包含命名）两部分。
-    1. 参照物。一致性比较的参照物，有两类。
-        - 主要的参照物是 latex2e 标准文档类提供的命令，它们的语法和语义。例如，语法上用 `[...]` 标记可选参数，语义上用 `\title` 和 `\maketitle` 标记和生成标题，`abstract` 环境标记摘要，`\chapter` 和 `\section` 分别标记章和节的标题，`\frontmatter`、`\mainmatter` 和 `\backmatter` 标记书籍类文档正文部分的起讫等。
-        - 次要的参照物是模板自身。
-    1. 高复用。复用是内容与样式分离的良好实践，可以降低用户的学习（学习一个新模板的使用方法）和迁移（把 tex 文档从使用模板 A 改为使用模板 B）成本。建议多复用标准文档类提供的通用标记命令。
-        - 一些「把 tex 文档转换成其他标记语言」的软件，可能只对标准文档类和常用宏包的命令支持较好，对用户自行定义或拓展部分的支持不佳。
-    1. 语法的扩展。根据需要，可合理拓展通用标记命令的语法，或模仿定义新命令。例如，为 `abstract` 环境增加可选参数、仿照定义 `keywords` 命令或环境，用于标记关键词。
-    1. 语义的拓展。
-        - 若非必要，不修改通用标记命令的语义。例如，在不使用 `unicode-math` 时，常用 `\mathbf` 标记加粗直立（bold）的数学字符，而用 `\bm` 标记加粗倾斜（bold italic）的数学字符。慎重、甚至不要修改 `\mathbf` 的语义（一个讨论例子，见 [x-magus/ThesisUESTC/issues/79](https://github.com/x-magus/ThesisUESTC/issues/79)）。
-        - 注意新旧命令的命名一致性。没有唯一的最佳实践，合理且一致即可。例如，需要标记中英双语标题，`\title` 命令不够用，考虑使用两个命令标记两个标题。使用 `\titleCn/\titleEn`，或 `\setChineseTitle/\setEnglishTitle` 都合适，但使用 `\title` 和 `\setChineseTitle` 就欠妥。
-    1. 文档化。在文档中记录调整过的语法和语义，增改了哪些、它们对应的用法是什么。
+1. 一致性：模板提供给用户使用的命令（和环境，下同），应和标准文档类、常用宏包和模板的其他命令具有语法和语义上的一致性，详见「一般」一节。
 
 1. 最小化：模板的主要目的，是为常见文档组件提供一套定制的样式。不要期待模板面面俱到，不常见的文档组件（例如伪代码排版）应由用户通过调用宏包自行实现。可参考 `IEEEtran` 的做法。
 
@@ -40,17 +29,32 @@
 
 ## 一般
 
-1. 尽量避免手动重定义基础命令，例如 `\chapter`、`\l@section`。
+1. 一致性
+这里指模板用户命令的一致性。与模板内部实现有关的一致性，可见下方内容。命令的一致性，可以粗略分为语法和语义（包含命名）两部分。
+    1. 参照物。衡量一致性时，有两类参照物：
+        - 主要的参照物是 latex2e 标准文档类和常用宏包（如 `amsmath`、`geometry` 等）。例如，语法上用 `[...]` 标记可选参数，语义上用 `\title` 和 `\maketitle` 标记和生成标题，`abstract` 环境标记摘要，`\chapter` 和 `\section` 分别标记章和节的标题，`\frontmatter`、`\mainmatter` 和 `\backmatter` 标记书籍类文档正文部分的起讫等。
+        - 次要的参照物是模板自身。
+    1. 高复用。复用是内容与样式分离的良好实践，可以降低用户的学习（学习一个新模板的使用方法）和迁移（把 tex 文档从使用模板 A 改为使用模板 B）成本。建议多复用标准文档类提供的通用标记命令。
+        - 一些「把 tex 文档转换成其他标记语言」的软件，可能只对标准文档类和常用宏包的命令支持较好，对用户自行定义或拓展部分的支持不佳。
+    1. 语法的扩展。根据需要，可合理拓展通用标记命令的语法，或模仿定义新命令。例如，为 `abstract` 环境增加可选参数、仿照定义 `keywords` 命令或环境，用于标记关键词。
+    1. 语义的拓展。
+        - 若非必要，不修改通用标记命令的语义。例如，在不使用 `unicode-math` 时，常用 `\mathbf` 标记加粗直立（bold）的数学字符，而用 `\bm` 标记加粗倾斜（bold italic）的数学字符。慎重、甚至不要修改 `\mathbf` 的语义（一个讨论例子，见 [x-magus/ThesisUESTC/issues/79](https://github.com/x-magus/ThesisUESTC/issues/79)）。
+        - 注意新旧命令的命名一致性。没有唯一的最佳实践，合理且一致即可。例如，需要标记中英双语标题，`\title` 命令不够用，考虑使用两个命令标记两个标题。使用 `\titleCn/\titleEn`，或 `\setChineseTitle/\setEnglishTitle` 都合适，但使用 `\title` 和 `\setChineseTitle` 就欠妥。
+    1. 文档化。在文档中记录调整过的语法和语义，增改了哪些、它们对应的用法是什么。
 
-1. 尽量避免定义新命令以「抽象」基础命令，例如 `\newcommand\myChapter[1]{\chapter{附录：#1}}`。新命令会增加用户的使用门槛；到社区寻求帮助，「抽象」基础命令的需求通常都有更好的实现方式。
+1. 在充分理解既有实现之前，避免直接重定义基础命令，例如 `\chapter`、`\l@section`。
 
-1. 尽量使用 latex2e 风格的命令，如 counter 相关的、length 相关的、h/vspace 相关的。若非必要，不使用 tex 风格的命令和赋值方式。若非必要，不混用两种风格的命令，如一会儿 `\hspace` 一会儿 `\hskip`。
+1. 尽量避免定义新命令以「抽象」基础命令，例如 `\newcommand\myChapter[1]{\chapter{附录：#1}}`。新命令会增加用户的使用门槛；「抽象」基础命令的这类需求通常都有更好的实现方式，可到社区寻求帮助。
 
-1. 在文档类文件中，使用 `texdoc clsguide` 中介绍的命令，例如 `\RequirePackage` 而非 `\usepackage`。
+1. 尽量使用 latex2e 风格的命令，如 counter 相关的、length 相关的、h/vspace 相关的。
+    - 若非必要，不使用 tex/plain tex 风格的命令和赋值方式。例如，用 latex2e 的 `\newcounter`，不用 plain tex 风格的 `\newcount`
+    - 若非必要，不混用两种风格的命令。例如，不混用 `\hspace` 和 `\hskip`。
 
-1. 了解空格的各种产生方式，注释源码中的多余空格。
+1. 在文档类（`.cls` 文件）内部，使用 `texdoc clsguide` 中介绍的命令，例如用 `\RequirePackage` 载入宏包，不用 `\usepackage`。
 
-1. 不滥用 `\nobreakspace`，即 `~`。
+1. 空格的处理
+    1. 了解空格的各种产生方式，注意注释源码（例如命令定义）中的多余空格，尤其是换行符产生的空格。
+    1. 不滥用 `\nobreakspace`（不可换行空格），即 `~`。例如，使用连续多个 `~` 来插入较宽的空格，就多是滥用；应考虑使用其他方式控制对齐。
 
 1. 区分带参数与不带参数的命令，区分改变状态与制造输出的命令。
     - 反例：
@@ -82,19 +86,6 @@
     ```
     1. 用户本地的版本早于指定的最低版本时，编译时会产生 warning。如果觉得 warning 的提示级别不够强，可以使用 `texdoc source2e`, sec. 68.3 介绍的命令 `\@ifpackagelater` 和 `\@ifclasslater`，配合手写错误信息，来产生 error。
 
-1. [进阶] 元信息的输入风格
-    1. 文档中常需要由用户输入大量元信息。以学位论文为例，可能需要输入的有（双语）标题、作者、指导老师、所在学院、日期等。
-    1. 标准文档类的做法是，为每一条信息分配一个命令，例如 `\title`、`\author` 和 `\date`。`beamer` 文档类增加了 `\subtitle` 和 `\institute` 等。
-    1. 也可以考虑，提供一个统一的设置命令，允许用户使用 `key=value` 的输入方式，见下方例子。在需要输入的元信息数量较多、每条的内容又较短时，这种输入方式有一定优势。特别地，常用的 key-value 功能实现（例如 `l3keys` 子包、`pgfkeys` 宏包等）都支持把汉字用作 `key`，这样模板的学习成本能适当降低。
-
-    ```tex
-    \setMetaInfo{
-      title=xxx, 
-      author=xxx,
-      key=value,
-      键=值
-    }
-    ```
 
 ## 源码风格
 
@@ -153,3 +144,22 @@
         - PDF 文件，例如用户文档或示例文档，只在发布新版时更新。如果在 GitHub 托管，可以考虑只管理生成 PDF 的源码，通过 Release 功能提供编译得到的文档。
  - 每次提交，commit message 要言之有物。<BR/>
    反例：[wangxianyu7/sdu_wh_latex/commits](https://github.com/wangxianyu7/sdu_wh_latex/commits/master), [mohuangrui/ucasthesis/commits](https://github.com/mohuangrui/ucasthesis/commits/master)
+
+## 其他
+
+1. 元信息的输入风格
+    1. 文档中常需要由用户输入大量元信息。以学位论文为例，可能需要输入的有（双语）标题、作者、指导老师、所在学院、日期等。
+    1. 标准文档类的做法是，为每一条信息分配一个命令，例如 `\title`、`\author` 和 `\date`。`beamer` 文档类增加了 `\subtitle` 和 `\institute` 等。
+    1. 也可以考虑，提供一个统一的设置命令，允许用户使用 `key=value` 的输入方式，见下方例子。
+        - 优势：适当简化输入，处理「初始值、默认值、指定可选值」时更方便。`key` 中可包含汉字，降低使用门槛。
+        - 劣势：实现比「一条信息一个命令」稍麻烦
+        - 常用宏包：`l3keys` 子包、`pgfkeys` 宏包
+
+    ```tex
+    \setMetaInfo{
+      title=xxx, 
+      author=xxx,
+      key=value,
+      键=值
+    }
+    ```
