@@ -80,7 +80,21 @@
     \LoadClass[<opions>]{<class>}[YYYY/MM/DD]
     \RequirePackage[<opions>]{<class>}[YYYY/MM/DD]
     ```
-    1. 如果用户本地的版本早于最低版本，编译时会产生 warning。如果觉得 warning 的优先级不够，可以使用 `texdoc source2e`, sec. 68.3 介绍的命令 `\@ifpackagelater` 和 `\@ifclasslater`，配合手写错误信息，来产生 error。
+    1. 用户本地的版本早于指定的最低版本时，编译时会产生 warning。如果觉得 warning 的提示级别不够强，可以使用 `texdoc source2e`, sec. 68.3 介绍的命令 `\@ifpackagelater` 和 `\@ifclasslater`，配合手写错误信息，来产生 error。
+
+1. [进阶] 元信息的输入风格
+    1. 文档中常需要由用户输入大量元信息。以学位论文为例，可能需要输入的有（双语）标题、作者、指导老师、所在学院、日期等。
+    1. 标准文档类的做法是，为每一条信息分配一个命令，例如 `\title`、`\author` 和 `\date`。`beamer` 文档类增加了 `\subtitle` 和 `\institute` 等。
+    1. 也可以考虑，提供一个统一的设置命令，允许用户使用 `key=value` 的输入方式，见下方例子。在需要输入的元信息数量较多、每条的内容又较短时，这种输入方式有一定优势。特别地，常用的 key-value 功能实现（例如 `l3keys` 子包、`pgfkeys` 宏包等）都支持把汉字用作 `key`，这样模板的学习成本能适当降低。
+
+    ```tex
+    \setMetaInfo{
+      title=xxx, 
+      author=xxx,
+      key=value,
+      键=值
+    }
+    ```
 
 ## 源码风格
 
